@@ -1,16 +1,30 @@
-
 # Lineage Query Engine
 
-Python project for dataset lineage traversal, impact analysis, and dependency explanations. The repo models lineage as a directed graph and exposes query helpers suitable for data platform interviews.
+TypeScript lineage exploration project for tracing upstream and downstream dependencies through a graph-style query surface.
 
-## Run
+## Why This Exists
+
+Intended to resemble data-platform tooling used to answer impact-analysis questions when schemas, jobs, or dashboards change.
+
+## What This Demonstrates
+
+- dependency graph traversal and impact analysis
+- query-oriented abstractions instead of hard-coded reports
+- platform-focused domain logic with tests
+
+## Architecture
+
+1. assets and dependencies are modeled as graph nodes and edges
+1. query functions traverse lineage in both upstream and downstream directions
+1. results summarize impact surfaces for engineering review
+
+## Run It
 
 ```bash
-python -m src.cli
+npm test
+npm run build
 ```
 
-## Test
+## Verification
 
-```bash
-python -m unittest discover -s tests
-```
+Run `npm test` and `npm run build` to validate graph traversal behavior.
